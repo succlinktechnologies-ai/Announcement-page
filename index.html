@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School Dashboard - Announcements</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Role Switch -->
+      <div class="role-switch">
+        <label>Login as:</label>
+        <select id="userRole" onchange="changeRole()">
+          <option value="Admin">Admin</option>
+          <option value="Student">Student</option>
+          <option value="Parent">Parent</option>
+        </select>
+      </div>
+
+      <!-- Dashboard Cards -->
+      <div class="cards">
+        <div class="card">
+          <h3>Total Announcements</h3>
+          <p id="totalCount">0</p>
+        </div>
+        <div class="card">
+          <h3>Latest Notice</h3>
+          <p id="latestTitle">---</p>
+        </div>
+      </div>
+
+      <!-- Admin Panel -->
+      <div class="admin-box" id="adminPanel">
+        <h3>Create / Edit Announcement</h3>
+        <input type="hidden" id="editIndex" />
+        <input type="text" id="title" placeholder="Title" />
+        <textarea id="message" placeholder="Message"></textarea>
+        <select id="visibility">
+          <option value="All">All</option>
+          <option value="Students">Students</option>
+          <option value="Parents">Parents</option>
+        </select>
+        <button onclick="saveAnnouncement()">Save Announcement</button>
+      </div>
+
+      <!-- Announcement List -->
+      <div class="announcement-list" id="announcementList"></div>
+    </div>
+
+    <!-- Push Notification -->
+    <div id="toast"></div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
